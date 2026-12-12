@@ -14,7 +14,8 @@ import { GeolocationserviceService } from './Services/locationservice/geolocatio
 //register();
 import { LanguageTranslatorService } from './Services/LanguageServices/language-translator.service'
 import { App } from '@capacitor/app';
-import { registerPlugin } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
+import { Browser } from '@capacitor/browser';
 
 export interface AppUpdatePluginInterface {
   checkAndStartUpdate(): Promise<{
@@ -618,17 +619,18 @@ export class AppComponent {
 
   /**
    * Navigate to social media profile.
-   * Attempts to open the installed native app on mobile first; falls back to browser if not installed.
-   * Dummy links are used as placeholders and can be replaced with production account URLs/handles.
+   * On native mobile (Android/iOS), opens the installed app (via deep link or OS App/Universal Links)
+   * and falls back to the mobile browser if the app is not installed.
+   * On desktop/laptop or web browsers, opens the official page in a browser tab.
    */
   openSocialLink(platform: string, event?: Event) {
     if (event) {
+      event.preventDefault();
       event.stopPropagation();
     }
 
-    const socialProfiles: Record<string, { appUrl: string; webUrl: string }> = {
+    const socialProfiles: Record<string, { appUrl?: string; webUrl: string }> = {
       facebook: {
-        appUrl: 'fb://facewebmodal/f?href=https://www.facebook.com/people/Lets-Help-Fdn/61591979917716/',
         webUrl: 'https://www.facebook.com/people/Lets-Help-Fdn/61591979917716/'
       },
       instagram: {
@@ -644,42 +646,63 @@ export class AppComponent {
         webUrl: 'https://x.com/letshelp_Fdn'
       },
       linkedin: {
-        appUrl: 'linkedin://company/letshelpfoundation',
         webUrl: 'https://www.linkedin.com/company/letshelpfoundation/'
+      },
+      youtube: {
+        webUrl: 'https://www.youtube.com/@LetsHelp_FdN'
       }
     };
 
     const target = socialProfiles[platform];
     if (!target) return;
 
-    const isNativeMobile = this.platform.is('hybrid') || this.platform.is('cordova') || this.platform.is('capacitor');
+    const isNativeMobile =
+      Capacitor.isNativePlatform() ||
+      this.platform.is('hybrid') ||
+      this.platform.is('cordova') ||
+      this.platform.is('capacitor');
 
     if (isNativeMobile) {
-      let appOpened = false;
+      if (!target.appUrl) {
+        this.openExternalUrlNative(target.webUrl);
+        return;
+      }
 
-      const visibilityHandler = () => {
+      let appOpened = false;
+      const markOpened = () => {
         if (document.hidden) {
           appOpened = true;
         }
       };
 
-      document.addEventListener('visibilitychange', visibilityHandler, { once: true });
+      document.addEventListener('visibilitychange', markOpened, { once: true });
 
       try {
         window.open(target.appUrl, '_system');
       } catch (e) {
-        window.open(target.webUrl, '_system');
+        document.removeEventListener('visibilitychange', markOpened);
+        this.openExternalUrlNative(target.webUrl);
         return;
       }
 
       setTimeout(() => {
-        document.removeEventListener('visibilitychange', visibilityHandler);
+        document.removeEventListener('visibilitychange', markOpened);
         if (!appOpened && !document.hidden) {
-          window.open(target.webUrl, '_system');
+          this.openExternalUrlNative(target.webUrl);
         }
       }, 900);
     } else {
       window.open(target.webUrl, '_blank', 'noopener,noreferrer');
+    }
+  }
+
+  private openExternalUrlNative(url: string) {
+    try {
+      window.open(url, '_system');
+    } catch (e) {
+      Browser.open({ url }).catch(() => {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
     }
   }
   cleanVersionString(ver: any): string {

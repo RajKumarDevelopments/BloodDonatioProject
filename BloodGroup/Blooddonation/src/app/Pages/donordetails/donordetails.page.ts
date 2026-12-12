@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { GeneralService } from '../../Services/Generalservice/generalservice.service';
 import { ActivatedRoute } from '@angular/router';
-import { IonModal, ModalController, NavController, } from '@ionic/angular';
+import { IonModal, LoadingController, ModalController, NavController, } from '@ionic/angular';
 import { ToastController } from '@ionic/angular';
 import { AlertController } from '@ionic/angular';
 @Component({
@@ -47,7 +47,8 @@ export class DonordetailsPage implements OnInit {
   restrictionMessage: string = '';
   PermanentBlocked: boolean = false;
   isPermanentBlocked: boolean = false;
-  constructor(private modal: ModalController, public navCtrl: NavController, private alertController: AlertController, public general: GeneralService, public activeRoute: ActivatedRoute, private toastController: ToastController,) {
+  clickedMailDonors = new Set<string>();
+  constructor(private modal: ModalController, public navCtrl: NavController, private alertController: AlertController, public general: GeneralService, public activeRoute: ActivatedRoute, private toastController: ToastController, private loadingController: LoadingController) {
     this.UserDetails1 = localStorage.getItem("UserDetails");
     this.UserDetails = JSON.parse(this.UserDetails1);
 
@@ -477,7 +478,18 @@ export class DonordetailsPage implements OnInit {
   }
 
 
+  private getDonorMailKey(obj: any): string {
+    return String(obj?.RegId ?? obj?.Email ?? obj?.Phonenumber ?? '');
+  }
+
+  isMailClicked(obj: any): boolean {
+    return this.clickedMailDonors.has(this.getDonorMailKey(obj));
+  }
+
   async Combinedchannel(obj: any) {
+    const donorKey = this.getDonorMailKey(obj);
+    this.clickedMailDonors.add(donorKey);
+
     const alert = await this.alertController.create({
       header: 'Confirm',
       message: `Are you sure you want to send a Notification, Mail and SMS to the donor?`,
@@ -487,15 +499,27 @@ export class DonordetailsPage implements OnInit {
           role: 'cancel',
           cssClass: 'secondary',
           handler: () => {
+            this.clickedMailDonors.delete(donorKey);
             console.log('Cancelled');
           }
         },
         {
           text: 'Yes',
           handler: async () => {
-            await this.sendnotifications(obj);
-            await this.sendMail(obj);
-            await this.sendSMSToDonor(obj);
+            const loading = await this.loadingController.create({
+              message: 'Sending Notification, Email & SMS...',
+              spinner: 'crescent',
+              backdropDismiss: false
+            });
+            await loading.present();
+
+            try {
+              await this.sendnotifications(obj);
+              await this.sendMail(obj);
+              await this.sendSMSToDonor(obj);
+            } finally {
+              await loading.dismiss();
+            }
 
             const toast = await this.toastController.create({
               message: 'Notification, SMS & Email sent successfully to the donor.',

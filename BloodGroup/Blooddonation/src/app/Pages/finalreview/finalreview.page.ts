@@ -116,8 +116,8 @@ export class FinalreviewPage implements OnInit {
     this.selectedTemplate = this.activeRoute.snapshot.paramMap.get("selectedTemplate");
     this.templateNumber = this.activeRoute.snapshot.paramMap.get("templateNumber");
 
-    console.log('Final Review - Image loaded:', !!this.MySelectedImage);
-    console.log('Final Review - Template:', this.selectedTemplate, 'Number:', this.templateNumber);
+   // console.log('Final Review - Image loaded:', !!this.MySelectedImage);
+   // console.log('Final Review - Template:', this.selectedTemplate, 'Number:', this.templateNumber);
 
     if (this.myDonateddate && this.myDonateddate !== "null") {
       this.getdata = this.activeRoute.snapshot.paramMap.get("completedata");
@@ -318,7 +318,7 @@ export class FinalreviewPage implements OnInit {
         recursive: true,
       });
 
-      console.log('Image saved successfully to gallery:', result.uri);
+      //console.log('Image saved successfully to gallery:', result.uri);
     } catch (error) {
       console.error('Error saving image to gallery:', error);
     }
@@ -374,7 +374,7 @@ export class FinalreviewPage implements OnInit {
     await new Promise(resolve => setTimeout(resolve, 1000));
     const canvas = await html2canvas(this.idCardElement.nativeElement);
     this.base64DataUrl = canvas.toDataURL();
-    console.log(this.base64DataUrl);
+    //console.log(this.base64DataUrl);
   }
 
   async shareCardViaWhatsApp() {

@@ -26,7 +26,7 @@ export class SignupPage implements OnInit, OnDestroy {
   passwordType: string = 'password';
   passwordIcon: string = 'eye-off-outline';
   Mobile: any; MobileOTP: any; OTP: any;
-  FirstName: any; MiddleName: any; SurName: any; UserName: any; InviteCode: any;
+  FirstName: any; MiddleName: any = ''; SurName: any = ''; UserName: any; InviteCode: any = '';
   firstNameError: string | null = null;
   emailError: string | null = null;
   isSubmitting: boolean = false;
@@ -491,8 +491,8 @@ export class SignupPage implements OnInit, OnDestroy {
       this.OTPVerified = 1
       const data = this.mydata[0];
       this.FirstName = data.FirstName || data.UserName,
-      this.MiddleName = data.MiddleName,
-      this.SurName = data.SurName,
+      this.MiddleName = data.MiddleName || '',
+      this.SurName = data.SurName || '',
         this.Email = data.Email,
         this.Password = data.Password,
         this.ConformPassword = data.Password,
@@ -506,8 +506,8 @@ export class SignupPage implements OnInit, OnDestroy {
       this.OTPVerified = 1
       const data = this.mydata[0];
       this.FirstName = data.FirstName || data.UserName,
-      this.MiddleName = data.MiddleName,
-      this.SurName = data.SurName,
+      this.MiddleName = data.MiddleName || '',
+      this.SurName = data.SurName || '',
         this.Email = data.Email,
         this.Mobile = data.Mobile,
 
@@ -529,8 +529,8 @@ export class SignupPage implements OnInit, OnDestroy {
     this.OTPVerified = 1
     const data = this.mydata[0];
     this.FirstName = data.FirstName || data.UserName,
-    this.MiddleName = data.MiddleName,
-    this.SurName = data.SurName,
+    this.MiddleName = data.MiddleName || '',
+    this.SurName = data.SurName || '',
       this.Email = data.Email,
       this.Mobile = data.Mobile,
 
@@ -606,9 +606,10 @@ export class SignupPage implements OnInit, OnDestroy {
   }
 
   validateEmail(email: string): string | null {
-    if (!email) return 'Email is required.';
-    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (!emailPattern.test(email)) {
+    const trimmedEmail = (email || '').trim();
+    if (!trimmedEmail) return 'Email is required.';
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+    if (!emailPattern.test(trimmedEmail)) {
       return 'Please enter a valid email address (e.g., user@example.com).';
     }
     return null;
@@ -622,6 +623,7 @@ export class SignupPage implements OnInit, OnDestroy {
   validateFirstName(name: string): string | null {
     if (!name) return 'First Name is required.';
     if (!/^[a-zA-Z]+$/.test(name)) return 'First Name cannot contain caste names, spaces, special characters, or numbers.';
+    if (name.trim().length < 3) return 'First Name must be at least 3 characters.';
     const lowerName = name.toLowerCase().trim();
     const restricted = this.generalservice.restrictedCasts || [];
     if (restricted.includes(lowerName)) return 'First Name cannot contain caste names, spaces, special characters, or numbers.';
@@ -682,11 +684,11 @@ export class SignupPage implements OnInit, OnDestroy {
             var obj = [{
               FullName: this.FirstName,
               FirstName: this.FirstName,
-              MiddleName: this.MiddleName,
-              SurName: this.SurName,
+              MiddleName: this.MiddleName ? this.MiddleName.trim() : '',
+              SurName: this.SurName ? this.SurName.trim() : '',
               Phonenumber: this.Mobile,
               Email: this.Email,
-              Reffercode: this.InviteCode,
+              Reffercode: this.InviteCode ? this.InviteCode.trim() : '',
               Password: this.Password
               //RoleId: 2,
               //Status: true
@@ -758,32 +760,31 @@ export class SignupPage implements OnInit, OnDestroy {
         });
         this.user.getreferalcodeusers(result[0].ReffererId).subscribe((data: any) => {
           if (data != null) {
-            this.SendNote(result[0].ReffererId, result[0].RegId, data);
+            this.SendNote(result[0].RegId, result[0].RegId, data, result[0].FullName);
           }
         });
-        this.navCtrl.navigateForward(['/registration', { Mobile: this.Mobile, FirstName: this.FirstName, MiddleName: this.MiddleName, SurName: this.SurName, InviteCode: this.InviteCode }]);
+        this.navCtrl.navigateForward(['/registration', { Mobile: this.Mobile, FirstName: this.FirstName, MiddleName: this.MiddleName || '', SurName: this.SurName || '', InviteCode: this.InviteCode || '' }]);
       }
     })
   }
 
-  SendNote(ReceiverID: any, UserID: any, data: any) {
-    
-    var path = "requsetform";
-    const massege = "Excited to inform you that " + this.FirstName + " .has registered using your referral code. Thank you for sharing our service and helping us grow!";
+  SendNote(ReceiverID: any, UserID: any, data: any, FullName: any) {
+    const massege = "Excited to inform you that " + this.FirstName + ","+ FullName + "has registered using your referral code. Thank you for sharing our service and helping us grow!";
     var UploadFile = new FormData();
     UploadFile.append("deviceId", data[0].Devicetoken);
     UploadFile.append("message", massege);
-    UploadFile.append("senderName", "BloodGroup");
-    UploadFile.append("path", path);
+    UploadFile.append("senderName", "Hurray!");
+    UploadFile.append("path", "dashboard");
     UploadFile.append("Img", "");
     var notificationUrl = "api/BG/sendNotification";
     this.generalservice.PostData(notificationUrl, UploadFile).subscribe((notificationData: any) => {
-      ;
-
+  
       var Test = [{
         RegID: ReceiverID,
+        NotiRecevieID: ReceiverID,
         NotificationsDesc: massege,
-        CreatedBy: UserID
+        CreatedBy: ReceiverID,
+        RouterLink: 'dashboard'
       }]
 
       var notificationsUrl = "api/BG/Crud_Notifications";
@@ -805,10 +806,10 @@ export class SignupPage implements OnInit, OnDestroy {
     this.generalservice.PostData(url, uploadfile).subscribe((data: any) => {
       if (data == "SUCCESS") {
         this.generalservice.presentAlert("SUCCESS", 'Confirmation mail to Register Details');
-        this.navCtrl.navigateForward(['/registration', { Mobile: this.Mobile, FirstName: this.FirstName, MiddleName: this.MiddleName, SurName: this.SurName, InviteCode: this.InviteCode }]);
+        this.navCtrl.navigateForward(['/registration', { Mobile: this.Mobile, FirstName: this.FirstName, MiddleName: this.MiddleName || '', SurName: this.SurName || '', InviteCode: this.InviteCode || '' }]);
       }
       else {
-        this.navCtrl.navigateForward(['/registration', { Mobile: this.Mobile, FirstName: this.FirstName, MiddleName: this.MiddleName, SurName: this.SurName, InviteCode: this.InviteCode }]);
+        this.navCtrl.navigateForward(['/registration', { Mobile: this.Mobile, FirstName: this.FirstName, MiddleName: this.MiddleName || '', SurName: this.SurName || '', InviteCode: this.InviteCode || '' }]);
       }
     });
   }
@@ -861,14 +862,14 @@ export class SignupPage implements OnInit, OnDestroy {
 
     var obj = [{
       FirstName: this.FirstName,
-      MiddleName: this.MiddleName,
-      SurName: this.SurName,
+      MiddleName: this.MiddleName || '',
+      SurName: this.SurName || '',
       Mobile: this.Mobile,
       Email: this.Email,
       Password: this.Password,
       RoleId: 2,
       //Status: true,
-      Reffercode: this.InviteCode,
+      Reffercode: this.InviteCode || '',
 
     }]
     this.navCtrl.navigateForward(['/termsofusedisclaimer', { data: JSON.stringify(obj) }])
@@ -881,14 +882,14 @@ export class SignupPage implements OnInit, OnDestroy {
 
     var obj = [{
       FirstName: this.FirstName,
-      MiddleName: this.MiddleName,
-      SurName: this.SurName,
+      MiddleName: this.MiddleName || '',
+      SurName: this.SurName || '',
       Mobile: this.Mobile,
       Email: this.Email,
       Password: this.Password,
       RoleId: 2,
       //Status: true,
-      Reffercode: this.InviteCode,
+      Reffercode: this.InviteCode || '',
 
     }]
     this.navCtrl.navigateForward(['/privacypolicy', { data: JSON.stringify(obj) }])

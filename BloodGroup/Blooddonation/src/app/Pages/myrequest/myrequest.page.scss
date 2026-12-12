@@ -665,6 +665,10 @@ ion-accordion {
   background-color: white;
 }
 
+.guided-header.rejected-request:not(.open) {
+  border-left: 3px solid #ec1c2c;
+}
+
 ion-accordion-group {
   margin: 0 16px;
   display: block;

@@ -51,6 +51,10 @@
           <ion-icon name="calendar-outline" style="color: var(--primary-red);"></ion-icon>
         </div>
       </ion-item>
+      <div class="formvalidators" *ngIf="dobError || (submitted && !DOB)">
+        <div *ngIf="dobError">{{ dobError }}</div>
+        <div *ngIf="!dobError && submitted && !DOB">Date of Birth is required.</div>
+      </div>
 
       <!-- Gender -->
       <ion-item (click)="openPicker('gender')" button detail="false">
@@ -60,14 +64,19 @@
           <ion-icon name="chevron-forward-outline"></ion-icon>
         </div>
       </ion-item>
+      <div class="formvalidators" *ngIf="submitted && !Gender">
+        <div>Gender is required.</div>
+      </div>
 
       <!-- Weight -->
       <ion-item>
         <ion-label>Weight (Kgs)</ion-label>
-        <ion-input formControlName="Weight" type="number" placeholder="0" (ionInput)="reg()"></ion-input>
+        <ion-input formControlName="Weight" type="tel" inputmode="numeric" placeholder="Enter Weight"
+          (keypress)="preventNonNumericWeight($event)" (paste)="onWeightPaste($event)"
+          (ionInput)="onWeightInput($event)"></ion-input>
       </ion-item>
       <div class="formvalidators"
-        *ngIf="registrationForm.get('Weight')?.invalid && (registrationForm.get('Weight')?.dirty || registrationForm.get('Weight')?.touched)">
+        *ngIf="registrationForm.get('Weight')?.invalid && (registrationForm.get('Weight')?.dirty || registrationForm.get('Weight')?.touched || submitted)">
         <div *ngIf="registrationForm.get('Weight')?.errors?.['required']">Weight is required.</div>
         <div *ngIf="registrationForm.get('Weight')?.errors?.['minlength']">Weight should be at least 2 digits.</div>
         <div *ngIf="registrationForm.get('Weight')?.errors?.['maxlength']">Weight should not exceed 3 digits.</div>
@@ -86,6 +95,9 @@
         <ion-input [(ngModel)]="selectedState" [ngModelOptions]="{standalone: true}"
           placeholder="Enter State"></ion-input>
       </ion-item>
+      <div class="formvalidators" *ngIf="submitted && (!selectedState || !selectedState.toString().trim())">
+        <div>State is required.</div>
+      </div>
 
       <!-- District -->
       <ion-item>
@@ -93,6 +105,9 @@
         <ion-input [(ngModel)]="selectedDistrict" [ngModelOptions]="{standalone: true}"
           placeholder="Enter District"></ion-input>
       </ion-item>
+      <div class="formvalidators" *ngIf="submitted && (!selectedDistrict || !selectedDistrict.toString().trim())">
+        <div>District is required.</div>
+      </div>
 
       <!-- City -->
       <ion-item>
@@ -100,6 +115,9 @@
         <ion-input [(ngModel)]="selectedCity" [ngModelOptions]="{standalone: true}"
           placeholder="Enter City"></ion-input>
       </ion-item>
+      <div class="formvalidators" *ngIf="submitted && (!selectedCity || !selectedCity.toString().trim())">
+        <div>City is required.</div>
+      </div>
 
       <!-- Area -->
       <ion-item>
@@ -107,6 +125,9 @@
         <ion-input [(ngModel)]="Area" [ngModelOptions]="{standalone: true}" placeholder="Enter Area"
           (ionInput)="onManualAreaInput($event)"></ion-input>
       </ion-item>
+      <div class="formvalidators" *ngIf="submitted && (!Area || !Area.toString().trim())">
+        <div>Area is required.</div>
+      </div>
 
       <!-- Pincode -->
       <ion-item>
@@ -114,6 +135,9 @@
         <ion-input [(ngModel)]="Pincode" [ngModelOptions]="{standalone: true}" type="tel" [maxlength]="6"
           placeholder="Enter Pincode" (ionInput)="onManualPincodeInput($event)"></ion-input>
       </ion-item>
+      <div class="formvalidators" *ngIf="submitted && (!Pincode || !Pincode.toString().trim())">
+        <div>Pincode is required.</div>
+      </div>
     </ion-list>
 
 
@@ -127,6 +151,9 @@
           <ion-icon name="chevron-forward-outline"></ion-icon>
         </div>
       </ion-item>
+      <div class="formvalidators" *ngIf="submitted && (!BloodType || !BloodGroupID)">
+        <div>Blood Type is required.</div>
+      </div>
 
       <!-- Last Donation -->
       <ion-item (click)="openPicker('lastDonation')" button detail="false">
@@ -136,6 +163,9 @@
           <ion-icon name="chevron-forward-outline"></ion-icon>
         </div>
       </ion-item>
+      <div class="formvalidators" *ngIf="submitted && !LastDonationDate">
+        <div>Last Donation Date is required.</div>
+      </div>
     </ion-list>
     <div class="section-heading">Account Status</div>
     <ion-list lines="none" class="ion-no-padding">
@@ -181,7 +211,7 @@
         <ion-datetime presentation="date" [preferWheel]="true" [(ngModel)]="date" [max]="maxDOB"
           [ngModelOptions]="{standalone: true}" (ionChange)="DateofBirth($event)" style="width: 100%;">
         </ion-datetime>
-        <ion-button expand="block" (click)="closePicker(); calculateAge()"
+        <ion-button expand="block" (click)="confirmDOB()"
           style="margin-top: 20px; --background: var(--primary-red);">Confirm Date</ion-button>
       </div>
 
@@ -202,7 +232,7 @@
         <ion-datetime presentation="date" [preferWheel]="true" [(ngModel)]="date" [max]="maxDate"
           [ngModelOptions]="{standalone: true}" (ionChange)="LastDonation($event)" style="width: 100%;">
         </ion-datetime>
-        <ion-button expand="block" (click)="closePicker()"
+        <ion-button expand="block" (click)="confirmLastDonation()"
           style="margin-top: 20px; --background: var(--primary-red);">Confirm Date</ion-button>
       </div>
 

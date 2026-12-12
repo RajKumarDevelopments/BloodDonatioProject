@@ -98,7 +98,8 @@ export class DonorssearchPage implements OnInit {
     Role: any;
   status: any;
   isLoadingAcceptStatus: boolean = false;
-    FullName: any;
+  FullName: any;
+  CreatedByFullname: string = '';
 
   constructor(
     private alertController: AlertController,
@@ -624,11 +625,12 @@ export class DonorssearchPage implements OnInit {
     });
   }
 
-  async acceptCheck(value:any) {
+  async acceptCheck(value: any) {
     if (this.isAccepting) return;
     this.isAccepting = true;
     this.Email = value[0].Email;
     this.UnitsofBlood = value[0].UnitsofBlood;
+    this.CreatedByFullname = value[0].CreatedByFullname;
     this.getLastDonateDate(); // first check eligibility
   }
 
@@ -653,7 +655,7 @@ export class DonorssearchPage implements OnInit {
       `Check on Accepted Count for more details in your request.`;
     this.comment = this.acceptcomment;
     this.sendMail();
-    this.sendnotoifications();
+    this.sendnotifications();
   }
 
   report() {
@@ -681,7 +683,8 @@ export class DonorssearchPage implements OnInit {
       Email: this.UserDetails[0].Email,
       FullName: this.UserDetails[0].FullName,
       Phonenumber: this.UserDetails[0].Phonenumber,
-      CreatedByEmail: this.Email
+      CreatedByEmail: this.Email,
+      CreatedByFullname: this.CreatedByFullname
     }];
     const uploadfile = new FormData();
     uploadfile.append("Email", JSON.stringify(obj));
@@ -691,7 +694,7 @@ export class DonorssearchPage implements OnInit {
     });
   }
 
-  sendnotoifications() {
+  sendnotifications() {
     /*if (this.BloodRequestDetalis[0].NotificationStatus == true) {*/
     var UploadFile = new FormData();
     UploadFile.append("deviceId", this.BloodRequestDetalis[0].Devicetoken);
@@ -702,9 +705,7 @@ export class DonorssearchPage implements OnInit {
     var notificationUrl = "api/BG/sendNotification";
     this.general.PostData(notificationUrl, UploadFile).subscribe((notificationData: any) => {
       if (notificationData) {
-
         var arr = [{
-
           RegID: this.UserDetails[0].RegId,
           NotiRecevieID: this.BloodRequestDetalis[0].CreatedBy,//Asif
           NotificationsDesc: this.comment,

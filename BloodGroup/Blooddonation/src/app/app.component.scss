@@ -666,8 +666,8 @@ input[type=radio]:checked+.item .content {
 
 .logo-wrapper {
   position: relative;
-  width: 160px;
-  height: 160px;
+  width: clamp(136px, 38vw, 168px);
+  height: clamp(136px, 38vw, 168px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -676,8 +676,8 @@ input[type=radio]:checked+.item .content {
 
 .logo-pulse-ring {
   position: absolute;
-  width: 150px;
-  height: 150px;
+  width: 94%;
+  height: 94%;
   border-radius: 50%;
   border: 2px solid rgba(255, 179, 0, 0.35);
   background: rgba(255, 179, 0, 0.05);
@@ -693,10 +693,11 @@ input[type=radio]:checked+.item .content {
 
 .logo-img-container {
   position: relative;
-  width: 140px;
-  height: 140px;
+  width: clamp(118px, 33vw, 146px);
+  height: clamp(118px, 33vw, 146px);
   border-radius: 50%;
-  background: #ffffff;
+  overflow: hidden;
+  background: #0d0804;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -705,9 +706,13 @@ input[type=radio]:checked+.item .content {
 }
 
 .splash-logo {
-  width: 110px;
-  height: 110px;
+  width: 132%;
+  height: 132%;
+  max-width: none;
   object-fit: contain;
+  object-position: center;
+  display: block;
+  flex-shrink: 0;
   animation: gentleFloat 3s ease-in-out infinite 0.9s;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.06));
 }

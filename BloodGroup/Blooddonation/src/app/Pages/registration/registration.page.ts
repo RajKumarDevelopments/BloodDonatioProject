@@ -45,19 +45,21 @@ export class RegistrationPage implements OnInit, OnDestroy {
   maxDate: string = new Date().toISOString();
   maxDOB: string = '';
   acceptcomment: any;
+  submitted: boolean = false;
+  dobError: string | null = null;
   openPicker(pickerType: any) {
     this.activePicker = pickerType;
     if (pickerType === 'lastDonation') {
       if (this.LastDonationDate && this.LastDonationDate !== 'I Never Donate' && this.LastDonationDate !== 'I Dont Remember' && this.LastDonationDate !== 'I Don’t Remember') {
         this.date = this.LastDonationDate;
       } else {
-        this.date = undefined;
+        this.date = this.maxDate;
       }
     } else if (pickerType === 'dob') {
       if (this.DOB) {
         this.date = this.DOB;
       } else {
-        this.date = undefined;
+        this.date = this.maxDOB;
       }
     }
   }
@@ -203,14 +205,16 @@ export class RegistrationPage implements OnInit, OnDestroy {
     const minAgeDate = new Date(todayDate.getFullYear() - 18, todayDate.getMonth(), todayDate.getDate());
     this.maxDOB = minAgeDate.toISOString();
 
+    const cleanParam = (val: any) => (val !== null && val !== undefined && val !== 'undefined' && val !== 'null') ? val : '';
+
     this.UserDetails1 = localStorage.getItem("UserDetails");
     this.UserDetails = JSON.parse(this.UserDetails1);
-    this.UserName = this.activeRoute.snapshot.paramMap.get("UserName");
-    const passedFirstName = this.activeRoute.snapshot.paramMap.get("FirstName");
-    const passedMiddleName = this.activeRoute.snapshot.paramMap.get("MiddleName");
-    const passedSurName = this.activeRoute.snapshot.paramMap.get("SurName");
-    this.Mobile = this.activeRoute.snapshot.paramMap.get("Mobile");
-    this.InviteCode = this.activeRoute.snapshot.paramMap.get("InviteCode");
+    this.UserName = cleanParam(this.activeRoute.snapshot.paramMap.get("UserName"));
+    const passedFirstName = cleanParam(this.activeRoute.snapshot.paramMap.get("FirstName"));
+    const passedMiddleName = cleanParam(this.activeRoute.snapshot.paramMap.get("MiddleName"));
+    const passedSurName = cleanParam(this.activeRoute.snapshot.paramMap.get("SurName"));
+    this.Mobile = cleanParam(this.activeRoute.snapshot.paramMap.get("Mobile"));
+    this.InviteCode = cleanParam(this.activeRoute.snapshot.paramMap.get("InviteCode"));
 
     this.FirstName = passedFirstName || this.UserName;
     this.MiddleName = passedMiddleName;
@@ -223,10 +227,10 @@ export class RegistrationPage implements OnInit, OnDestroy {
     this.RegFlag = this.activeRoute.snapshot.paramMap.get("RegFlag");
 
     if (this.RegFlag == 1 && this.UserDetails && this.UserDetails.length > 0) {
-      this.FirstName = this.UserDetails[0].FirstName || this.UserDetails[0].FullName;
-      this.MiddleName = this.UserDetails[0].MiddleName;
-      this.SurName = this.UserDetails[0].SurName;
-      this.Mobile = this.UserDetails[0].Phonenumber;
+      this.FirstName = cleanParam(this.UserDetails[0].FirstName || this.UserDetails[0].FullName);
+      this.MiddleName = cleanParam(this.UserDetails[0].MiddleName);
+      this.SurName = cleanParam(this.UserDetails[0].SurName);
+      this.Mobile = cleanParam(this.UserDetails[0].Phonenumber);
       this.registrationForm.controls['firstName'].setValue(this.FirstName);
       this.registrationForm.controls['middleName'].setValue(this.MiddleName);
       this.registrationForm.controls['surName'].setValue(this.SurName);
@@ -744,9 +748,61 @@ export class RegistrationPage implements OnInit, OnDestroy {
     this.reg();
   }
 
+  preventNonNumericWeight(event: KeyboardEvent) {
+    if (event.key.length === 1 && !/^[0-9]$/.test(event.key)) {
+      event.preventDefault();
+    }
+  }
+
+  onWeightPaste(event: ClipboardEvent) {
+    const clipboardData = event.clipboardData || (window as any).clipboardData;
+    const pastedText = clipboardData?.getData('text') || '';
+    const digitsOnly = pastedText.replace(/\D/g, '').slice(0, 3);
+    if (digitsOnly !== pastedText) {
+      event.preventDefault();
+      this.registrationForm.get('Weight')?.setValue(digitsOnly);
+      this.reg();
+    }
+  }
+
+  onWeightInput(event: any) {
+    const raw = (event?.target?.value ?? '').toString();
+    const digitsOnly = raw.replace(/\D/g, '').slice(0, 3);
+    if (raw !== digitsOnly) {
+      this.registrationForm.get('Weight')?.setValue(digitsOnly, { emitEvent: false });
+      if (event.target) {
+        event.target.value = digitsOnly;
+      }
+    }
+    this.reg();
+  }
+
   DateofBirth(event: any) {
-    const value = event.detail.value;
+    const value = event?.detail?.value;
+    if (!value) return;
     this.DOB = value.split('T')[0];
+    const age = this.computeAge(this.DOB);
+    this.Age = age;
+    if (age !== null && age < 18) {
+      this.dobError = 'You must be at least 18 years old to register.';
+    } else {
+      this.dobError = null;
+    }
+  }
+
+  confirmDOB() {
+    if (!this.DOB && this.date) {
+      this.DOB = this.date.split('T')[0];
+    }
+    this.closePicker();
+    this.calculateAge();
+  }
+
+  confirmLastDonation() {
+    if (this.date && (!this.LastDonationDate || (this.LastDonationDate !== 'I Never Donate' && this.LastDonationDate !== 'I Dont Remember' && this.LastDonationDate !== 'I Don’t Remember'))) {
+      this.LastDonationDate = this.date.split('T')[0];
+    }
+    this.closePicker();
   }
 
   openDOBModal() {
@@ -759,20 +815,15 @@ export class RegistrationPage implements OnInit, OnDestroy {
   }
 
   LastDonation(item: any) {
-    if (this.DOB != null) {
-      if (item.detail == 1) {
-        this.LastDonationDate = this.TodayDate;
-      } else {
-        this.LastDonationDate = item.detail.value;
-        this.LastDonationDate = this.LastDonationDate.split('T')[0];
-      }
+    if (item.detail == 1) {
+      this.LastDonationDate = this.TodayDate;
+    } else if (item?.detail?.value) {
+      this.LastDonationDate = item.detail.value.split('T')[0];
+    }
 
-      // Calculate 18 years after DOB
+    if (this.DOB) {
       var dateAfter18Years = this.addYears(this.DOB, 18);
       this.dateAfter18Years = this.datePipe.transform(dateAfter18Years, 'yyyy-MM-dd');
-    }
-    else {
-      this.general.presentToast('Please select Date of Birth..!');
     }
   }
 
@@ -782,10 +833,10 @@ export class RegistrationPage implements OnInit, OnDestroy {
     return result;
   }
 
-  calculateAge() {
-    if (!this.DOB) return;
+  computeAge(dobStr: string): number | null {
+    if (!dobStr) return null;
     try {
-      const parts = this.DOB.split('-');
+      const parts = dobStr.split('-');
       const birthYear = parseInt(parts[0], 10);
       const birthMonth = parseInt(parts[1], 10) - 1;
       const birthDay = parseInt(parts[2], 10);
@@ -796,15 +847,22 @@ export class RegistrationPage implements OnInit, OnDestroy {
       if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDay)) {
         age--;
       }
-
-      this.Age = age;
-      if (this.Age < 18) {
-        this.general.presentAlert("Alert", "You are below 18 yrs. So you are not eligible to register.");
-        this.DOB = null;
-        this.Age = null;
-      }
+      return age;
     } catch (e) {
       console.error("Error calculating age:", e);
+      return null;
+    }
+  }
+
+  calculateAge() {
+    if (!this.DOB) return;
+    const age = this.computeAge(this.DOB);
+    this.Age = age;
+    if (age !== null && age < 18) {
+      this.dobError = 'You must be at least 18 years old to register.';
+      this.general.presentAlert("Alert", "You are below 18 yrs. So you are not eligible to register.");
+    } else {
+      this.dobError = null;
     }
     this.reg();
   }
@@ -817,30 +875,30 @@ export class RegistrationPage implements OnInit, OnDestroy {
     if (this.isSubmitting) {
       return;
     }
-    if (!this.LastDonationDate || this.LastDonationDate === '') {
-      this.general.presentToast('Please select Last Donation Date.');
-      return;
-    }
-    if (this.DOB) {
-      try {
-        const parts = this.DOB.split('-');
-        const birthYear = parseInt(parts[0], 10);
-        const birthMonth = parseInt(parts[1], 10) - 1;
-        const birthDay = parseInt(parts[2], 10);
+    this.submitted = true;
+    this.registrationForm.markAllAsTouched();
 
-        const today = new Date();
-        let age = today.getFullYear() - birthYear;
-        const monthDiff = today.getMonth() - birthMonth;
-        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDay)) {
-          age--;
-        }
-        this.Age = age;
-      } catch (e) {
-        console.error("Error parsing age in UserRegistration:", e);
+    if (this.DOB) {
+      const age = this.computeAge(this.DOB);
+      this.Age = age;
+      if (age !== null && age < 18) {
+        this.dobError = 'You must be at least 18 years old to register.';
+      } else {
+        this.dobError = null;
       }
     }
 
-    if (this.registrationForm.valid && this.selectedState && this.selectedDistrict && this.selectedCity && this.Area && this.Pincode) {
+    const hasState = !!(this.selectedState && this.selectedState.toString().trim());
+    const hasDistrict = !!(this.selectedDistrict && this.selectedDistrict.toString().trim());
+    const hasCity = !!(this.selectedCity && this.selectedCity.toString().trim());
+    const hasArea = !!(this.Area && this.Area.toString().trim());
+    const hasPincode = !!(this.Pincode && this.Pincode.toString().trim());
+    const hasGender = !!(this.Gender && this.selectedGender);
+    const hasBloodGroup = !!(this.BloodType && this.BloodGroupID);
+    const hasLastDonation = !!(this.LastDonationDate && this.LastDonationDate.toString().trim());
+    const hasValidDOB = !!(this.DOB && this.Age !== null && this.Age >= 18 && !this.dobError);
+
+    if (this.registrationForm.valid && hasValidDOB && hasGender && hasState && hasDistrict && hasCity && hasArea && hasPincode && hasBloodGroup && hasLastDonation) {
       if (this.Age >= 18) {
         this.isSubmitting = true;
         try {
@@ -850,9 +908,9 @@ export class RegistrationPage implements OnInit, OnDestroy {
           RegId: this.UserDetails[0].RegId,
           Email: this.UserDetails[0].Email,
           Password: this.UserDetails[0].Password,
-          FullName: this.FirstName,
-          MiddleName: this.MiddleName,
-          SurName: this.SurName,
+          FullName: this.FirstName || '',
+          MiddleName: this.MiddleName || '',
+          SurName: this.SurName || '',
           Phonenumber: this.Mobile,
           Age: this.Age,
           DOB: this.DOB,
@@ -967,10 +1025,12 @@ export class RegistrationPage implements OnInit, OnDestroy {
         this.general.presentToast("You are below 18 yrs. So you are not eligible to register.");
       }
     } else {
-      if (this.registrationForm.get('firstName')?.invalid) {
+      if (this.dobError || (this.DOB && (this.Age === null || this.Age < 18))) {
+        this.general.presentToast("You are below 18 yrs. So you are not eligible to register.");
+      } else if (this.registrationForm.get('firstName')?.invalid) {
         this.general.presentToast('First Name cannot contain caste names, spaces, special characters, or numbers.');
       } else {
-        this.general.presentToast('Please enter all fields.');
+        this.general.presentToast('Please enter all required fields.');
       }
     }
   }
@@ -1015,7 +1075,7 @@ export class RegistrationPage implements OnInit, OnDestroy {
       `👉 Tap here to view your Welcome Card.\n\n` +
       `Thank you for joining us and supporting blood donation 🩸`;
 
-    const arr = [{ RegID: regId, NotiRecevieID: regId, NotificationsDesc: this.acceptcomment, CreatedBy: regId }];
+    const arr = [{ RegID: regId, NotiRecevieID: regId, NotificationsDesc: this.acceptcomment, CreatedBy: regId, RouterLink: 'letshlpgallerry' }];
     const notificationsUrl = "api/BG/Crud_Notifications";
     const notificationsUploadFile = new FormData();
     notificationsUploadFile.append("Param", JSON.stringify(arr));

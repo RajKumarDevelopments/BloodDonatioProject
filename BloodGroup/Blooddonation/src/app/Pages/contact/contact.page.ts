@@ -62,6 +62,7 @@ export class ContactPage implements OnInit {
       selectedReason: ['', Validators.required],
       Message: [''],
       Phonenumber: [this.UserDetails ? this.UserDetails[0]?.Phonenumber : ''],// Not mandatory
+      UserProtalID: [this.UserDetails ? this.UserDetails[0]?.UserProtalID : ''],
     });
   }
 
@@ -71,7 +72,8 @@ export class ContactPage implements OnInit {
       this.RequestForm.patchValue({
         Fullname: this.UserDetails[0].FullName,
         Phonenumber: this.UserDetails[0].Phonenumber,
-        email: this.UserDetails[0].Email
+        email: this.UserDetails[0].Email,
+        UserProtalID: this.UserDetails[0].UserProtalID
       });
     }
   }
@@ -181,55 +183,6 @@ Contactinsert() {
         });
     }
   }
-  // async SendEmail() {
-  //   if (!this.RequestForm.get('selectedReason')?.value) {
-  //     this.presentAlert('Validation Error', 'Please select a reason.');
-  //     return;
-  //   }
-
-  //   const formValues = this.RequestForm.value;
-
-  //   if (this.fileToUpload) {
-  //     try {
-  //       await this.uploadImageToServer(this.fileToUpload);
-  //     } catch (error) {
-  //       this.presentAlert('Error', 'Image upload failed. Please try again.');
-  //       return;
-  //     }
-  //   }
-    
-
-  //     await this.Contactinsert();
-  //   const formData = new FormData();
-  //   formData.append('Type', formValues.selectedReason);
-  //   formData.append('Fullname', formValues.Fullname);
-  //   formData.append('Phonenumber', formValues.Phonenumber);
-  //   formData.append('EmailID', formValues.email);
-  //   formData.append('Comments', formValues.Message || '');
-  //   formData.append('AttachmentPath',(this.URL ?? '') + (this.uploadedImagePath ?? ''));
-
-
-  //   const url = "api/BG/EnquiryMailTo_BloodCustomerr";
-
-  //   const loading = await this.loadingController.create({
-  //     message: 'Sending mail...',
-  //     spinner: 'crescent'
-  //   });
-  //   await loading.present();
-
-  //   this.general.PostData(url, formData).subscribe({
-  //     next: (data) => {
-  //       loading.dismiss();
-  //       this.general.presentToast('Mail sent Successfully');
-  //       this.navCtrl.navigateForward('/home');
-  //     },
-  //     error: (error) => {
-  //       loading.dismiss();
-  //       this.presentAlert('Error', 'Failed to send mail. Please try again.');
-  //       console.error('Error sending mail:', error);
-  //     }
-  //   });
-  // }
 
   async SendEmail() {
   if (!this.RequestForm.get('selectedReason')?.value) {
@@ -256,6 +209,7 @@ Contactinsert() {
   formData.append('Phonenumber', formValues.Phonenumber);
   formData.append('EmailID', formValues.email);
   formData.append('Comments', formValues.Message || '');
+  formData.append('UserProtalID', formValues.UserProtalID || '');
   formData.append('AttachmentPath',(this.URL ?? '') + (this.uploadedImagePath ?? ''));
   const url = 'api/BG/EnquiryMailTo_BloodCustomerr';
   const loading = await this.loadingController.create({

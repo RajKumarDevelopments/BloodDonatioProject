@@ -52,7 +52,7 @@
       <ion-accordion-group mode="md" [value]="openDrawerId" (ionChange)="onAccordionChange($event)">
         <!-- Card Headers -->
         <ion-accordion *ngFor="let obj of opendata; let i = index" [value]="obj.UdId ? obj.UdId.toString() : ''">
-          <div slot="header" class="guided-header" [ngClass]="{'open': openDrawerId == obj.UdId}">
+          <div slot="header" class="guided-header" [ngClass]="{'open': openDrawerId == obj.UdId, 'rejected-request': obj.ApprovalStatus == 3}">
             <div class="guided-title" *ngIf="openDrawerId != obj.UdId">
               <span *ngIf="obj.CityName">{{ obj.CityName }}</span><span *ngIf="obj.BLGName">&nbsp;{{ obj.BLGName }},&nbsp;{{obj.patientname}}</span>
             </div>
@@ -148,7 +148,7 @@
       <ion-accordion-group mode="md" [value]="openDrawerId" (ionChange)="onAccordionChange($event)">
         <!-- Card Headers -->
         <ion-accordion *ngFor="let obj of ClosedData; let i = index" [value]="obj.UdId ? obj.UdId.toString() : ''">
-          <div slot="header" class="guided-header" [ngClass]="{'open': openDrawerId == obj.UdId}">
+          <div slot="header" class="guided-header" [ngClass]="{'open': openDrawerId == obj.UdId, 'rejected-request': obj.ApprovalStatus == 3}">
             <div class="guided-title" *ngIf="openDrawerId != obj.UdId">
               <span *ngIf="obj.CityName">{{ obj.CityName }}</span><span *ngIf="obj.BLGName">&nbsp;{{ obj.BLGName }},&nbsp;{{obj.patientname}}</span>
             </div>

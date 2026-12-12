@@ -7,14 +7,14 @@
         <div class="logo-pulse-ring"></div>
         <div class="logo-pulse-ring ring-2"></div>
         <div class="logo-img-container">
-          <img class="splash-logo" src="../assets/Images/bg_logo.png" alt="Let's Help Logo" />
+          <img class="splash-logo" src="../assets/Images/Project_logo_New.png" alt="Let's Help Logo" />
         </div>
       </div>
 
       <div class="brand-text-container">
         <h1 class="splash-title">Let's Help Foundation</h1>
         <p class="splash-subtitle">
-          <span class="heart-pulse">❤️</span> Blood Donation • Save Lives
+          <span class="heart-pulse">❤️</span> Together, for a Noble Cause.!
         </p>
       </div>
 
@@ -33,7 +33,7 @@
       <!-- Header Section with Brand Logo -->
       <div class="update-header-section">
         <div class="update-logo-wrapper">
-          <img src="../assets/Images/bg_logo.png" alt="Let's Help Logo" class="update-brand-logo" />
+          <img src="assets/Images/bg_logo.png" alt="Let's Help Logo" class="update-brand-logo" />
         </div>
         <div class="update-badge-pill">
           <span class="pulse-dot"></span>
@@ -44,7 +44,8 @@
       <div class="update-card-body">
         <h2 class="update-title">Update Let's Help</h2>
         <p class="update-subtitle">
-          A new version of <strong>Let's Help</strong> is available on Google Play with performance improvements & fixes.
+          A new version of <strong>Let's Help</strong> is available on Google Play with performance improvements &
+          fixes.
         </p>
 
         <!-- Version Comparison Row -->
@@ -55,7 +56,7 @@
           </div>
           <div class="version-arrow-wrap">
             <svg class="version-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </div>
           <div class="version-item latest">
@@ -69,7 +70,7 @@
           <div class="notes-header">
             <div class="notes-icon-badge">
               <svg viewBox="0 0 24 24" class="notes-icon" fill="currentColor">
-                <path d="M12 2l2.4 7.2L21 10.5l-5.6 4.8 1.8 7.2-5.2-4.2-5.2 4.2 1.8-7.2-5.6-4.8 6.6-1.3L12 2z"/>
+                <path d="M12 2l2.4 7.2L21 10.5l-5.6 4.8 1.8 7.2-5.2-4.2-5.2 4.2 1.8-7.2-5.6-4.8 6.6-1.3L12 2z" />
               </svg>
             </div>
             <span class="notes-heading">What's New in v{{ latestVersion }}</span>
@@ -78,7 +79,9 @@
             <li *ngFor="let note of updateReleaseNotes">
               <span class="check-icon-wrap">
                 <svg viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  <path fill-rule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clip-rule="evenodd" />
                 </svg>
               </span>
               <span class="note-desc">{{ note }}</span>
@@ -90,7 +93,8 @@
         <div class="update-actions">
           <button type="button" class="btn-update-now" (click)="openPlayStore()">
             <svg class="btn-play-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M3.609 1.814L13.792 12 3.61 22.186c-.328-.277-.527-.69-.527-1.155V2.97c0-.466.199-.878.526-1.156zM15.207 13.414l2.298 2.298-11.45 6.44 9.152-8.738zm0-2.828L6.055 1.848l11.45 6.44-2.298 2.298zm1.414 1.414l3.155 1.775c.866.487.866 1.284 0 1.771l-3.155 1.775-2.029-2.029 2.029-2.092z"/>
+              <path
+                d="M3.609 1.814L13.792 12 3.61 22.186c-.328-.277-.527-.69-.527-1.155V2.97c0-.466.199-.878.526-1.156zM15.207 13.414l2.298 2.298-11.45 6.44 9.152-8.738zm0-2.828L6.055 1.848l11.45 6.44-2.298 2.298zm1.414 1.414l3.155 1.775c.866.487.866 1.284 0 1.771l-3.155 1.775-2.029-2.029 2.029-2.092z" />
             </svg>
             <span>Update on Google Play</span>
           </button>
@@ -105,209 +109,223 @@
         <div class="side-menu-layout">
           <div class="side-menu-top">
             <div class="wrapper">
-          <div class="item" [class.active]="ids == 1">
-            <div class="title" (click)="opn(1)">
-              <ion-row>
-                <!--<ion-col size="2"><ion-icon name="cellular-outline" class="icon"></ion-icon></ion-col>-->
-                <ion-col size="2">
-                  <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Progress Red.png"
-                    *ngIf="ids==1" />
-                  <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Progress.png"
-                    *ngIf="ids!=1" />
-                </ion-col>
+              <div class="item" [class.active]="ids == 1">
+                <div class="title" (click)="opn(1)">
+                  <ion-row>
+                    <!--<ion-col size="2"><ion-icon name="cellular-outline" class="icon"></ion-icon></ion-col>-->
+                    <ion-col size="2">
+                      <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Progress Red.png"
+                        *ngIf="ids==1" />
+                      <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Progress.png"
+                        *ngIf="ids!=1" />
+                    </ion-col>
 
-                <ion-col size="10">
-                  <div class="dropp">Progress</div>
-                </ion-col>
-              </ion-row>
-            </div>
-            <div class="content">
-              <ion-row (click)="navigateFromMenu('/dashboard')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">Dashboard </ion-col>
-              </ion-row>
-              <ion-row (click)="navigateFromMenu('/registerdonation')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">Share your service</ion-col>
-              </ion-row>
-              <ion-row *ngIf="Role && Role.length > 0; else defaultRole"
-                (click)="navigateFromMenu(Role[0]?.RoleId == 4 ? '/leaders' : '/leaderguide')"
-                class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">
-                  {{ Role[0]?.RoleId == 4 ? 'Leader Page' : 'Join as a Leader' }}
-                </ion-col>
-              </ion-row>
+                    <ion-col size="10">
+                      <div class="dropp">Progress</div>
+                    </ion-col>
+                  </ion-row>
+                </div>
+                <div class="content">
+                  <ion-row (click)="navigateFromMenu('/dashboard')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">Dashboard </ion-col>
+                  </ion-row>
+                  <ion-row (click)="navigateFromMenu('/registerdonation')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">Share your service</ion-col>
+                  </ion-row>
+                  <ion-row *ngIf="Role && Role.length > 0; else defaultRole"
+                    (click)="navigateFromMenu(Role[0]?.RoleId == 4 ? '/leaders' : '/leaderguide')"
+                    class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">
+                      {{ Role[0]?.RoleId == 4 ? 'Leader Page' : 'Join as a Leader' }}
+                    </ion-col>
+                  </ion-row>
 
-              <ng-template #defaultRole>
-                <ion-row (click)="navigateFromMenu('/leaderguide')" class="open_content line_text">
-                  <ion-col size="2"></ion-col>
-                  <ion-col size="10">Join as a Leader</ion-col>
-                </ion-row>
-              </ng-template>
+                  <ng-template #defaultRole>
+                    <ion-row (click)="navigateFromMenu('/leaderguide')" class="open_content line_text">
+                      <ion-col size="2"></ion-col>
+                      <ion-col size="10">Join as a Leader</ion-col>
+                    </ion-row>
+                  </ng-template>
 
-              <!--<ion-row routerLink="/partners" class="open_content line_text">
+                  <!--<ion-row routerLink="/partners" class="open_content line_text">
                 <ion-col size="2"></ion-col>
                 <ion-col size="10">Partners</ion-col>
               </ion-row>-->
 
+                </div>
+              </div>
+
+              <div class="item" [class.active]="ids == 2">
+                <div class="title" (click)="opn(2)">
+                  <ion-row>
+                    <ion-col size="2">
+                      <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Help Red.png"
+                        *ngIf="ids==2" />
+                      <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Help.png"
+                        *ngIf="ids!=2" />
+                    </ion-col>
+                    <!--<ion-col size="2"><ion-icon name="help-outline" class="icon"></ion-icon></ion-col>-->
+
+                    <ion-col size="10">
+                      <div class="dropp">Help</div>
+                    </ion-col>
+                  </ion-row>
+                </div>
+                <div class="content">
+                  <ion-row (click)="navigateFromMenu('/donorguide')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">Guide</ion-col>
+                  </ion-row>
+                  <ion-row (click)="navigateFromMenu('/quiz')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">Quiz</ion-col>
+                  </ion-row>
+                  <ion-row (click)="navigateFromMenu('/tutorial')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">Tutorial</ion-col>
+                  </ion-row>
+                  <ion-row (click)="navigateFromMenu('/contact')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">Contact</ion-col>
+                  </ion-row>
+                </div>
+              </div>
+
+              <div class="item" [class.active]="ids == 3">
+                <div class="title" (click)="opn(3)">
+                  <ion-row>
+                    <!-- <ion-col size="2"><ion-icon name="settings-outline" class="icon"></ion-icon></ion-col>-->
+                    <ion-col size="2">
+                      <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Settings Red.png"
+                        *ngIf="ids==3" />
+                      <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Settings.png"
+                        *ngIf="ids!=3" />
+                    </ion-col>
+                    <ion-col size="10">
+                      <div class="dropp"> Settings</div>
+                    </ion-col>
+                  </ion-row>
+                </div>
+                <div class="content">
+                  <ion-row (click)="navigateFromMenu('/profiledetails')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">Profile</ion-col>
+                  </ion-row>
+                  <ion-row (click)="navigateFromMenu('/usercontrol')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">User Controls</ion-col>
+                  </ion-row>
+                  <ion-row (click)="navigateFromMenu('/general')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">General</ion-col>
+                  </ion-row>
+                  <ion-row (click)="navigateFromMenu('/language')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">Language</ion-col>
+                  </ion-row>
+                </div>
+              </div>
+
+              <div class="item" [class.active]="ids == 4">
+                <div class="title" (click)="opn(4)">
+                  <ion-row>
+                    <!-- <ion-col size="2"><ion-icon name="add-circle-outline" class="icon"></ion-icon></ion-col>-->
+                    <ion-col size="2">
+                      <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/More Red.png"
+                        *ngIf="ids==4" />
+                      <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/More.png"
+                        *ngIf="ids!=4" />
+                    </ion-col>
+                    <ion-col size="10">
+                      <div class="dropp">More</div>
+                    </ion-col>
+                  </ion-row>
+                </div>
+                <div class="content ">
+                  <ion-row (click)="navigateFromMenu('/about')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">About Us</ion-col>
+                  </ion-row>
+                  <ion-row (click)="navigateFromMenu('/privacypolicyside')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">Privacy Policy</ion-col>
+                  </ion-row>
+                  <ion-row (click)="navigateFromMenu('/termsandconditionsside')" class="open_content line_text">
+                    <ion-col size="2"></ion-col>
+                    <ion-col size="10">Terms of use and disclaimer</ion-col>
+                  </ion-row>
+                  <ion-row class="open_content logout" (click)="Logout()">
+                    <ion-col size="2">
+                      <!--<ion-icon name="log-out-outline" class="icon" style="color:#494b4a;"></ion-icon>-->
+                    </ion-col>
+                    <ion-col size="10"> Logout</ion-col>
+                  </ion-row>
+
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="item" [class.active]="ids == 2">
-            <div class="title" (click)="opn(2)">
-              <ion-row>
-                <ion-col size="2">
-                  <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Help Red.png"
-                    *ngIf="ids==2" />
-                  <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Help.png"
-                    *ngIf="ids!=2" />
-                </ion-col>
-                <!--<ion-col size="2"><ion-icon name="help-outline" class="icon"></ion-icon></ion-col>-->
+          <div class="side-menu-bottom">
+            <!-- Social Media Icons Row -->
+            <div class="social-icons-row" (click)="$event.stopPropagation()">
+              <a class="social-icon-btn" (click)="openSocialLink('facebook', $event)" aria-label="Facebook"
+                title="Facebook">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+              </a>
 
-                <ion-col size="10">
-                  <div class="dropp">Help</div>
-                </ion-col>
-              </ion-row>
-            </div>
-            <div class="content">
-              <ion-row (click)="navigateFromMenu('/donorguide')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">Guide</ion-col>
-              </ion-row>
-              <ion-row (click)="navigateFromMenu('/quiz')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">Quiz</ion-col>
-              </ion-row>
-              <ion-row (click)="navigateFromMenu('/tutorial')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">Tutorial</ion-col>
-              </ion-row>
-              <ion-row (click)="navigateFromMenu('/contact')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">Contact</ion-col>
-              </ion-row>
-            </div>
-          </div>
+              <a class="social-icon-btn" (click)="openSocialLink('instagram', $event)" aria-label="Instagram"
+                title="Instagram">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </a>
 
-          <div class="item" [class.active]="ids == 3">
-            <div class="title" (click)="opn(3)">
-              <ion-row>
-                <!-- <ion-col size="2"><ion-icon name="settings-outline" class="icon"></ion-icon></ion-col>-->
-                <ion-col size="2">
-                  <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Settings Red.png"
-                    *ngIf="ids==3" />
-                  <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/Settings.png"
-                    *ngIf="ids!=3" />
-                </ion-col>
-                <ion-col size="10">
-                  <div class="dropp"> Settings</div>
-                </ion-col>
-              </ion-row>
-            </div>
-            <div class="content">
-              <ion-row (click)="navigateFromMenu('/profiledetails')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">Profile</ion-col>
-              </ion-row>
-              <ion-row (click)="navigateFromMenu('/usercontrol')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">User Controls</ion-col>
-              </ion-row>
-              <ion-row (click)="navigateFromMenu('/general')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">General</ion-col>
-              </ion-row>
-              <ion-row (click)="navigateFromMenu('/language')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">Language</ion-col>
-              </ion-row>
-            </div>
-          </div>
+              <a class="social-icon-btn" (click)="openSocialLink('threads', $event)" aria-label="Threads"
+                title="Threads">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098c1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015c-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 9.145 3.59 11.99v.013c.026 2.852.717 5.49 2.072 7.156c1.43 1.777 3.63 2.69 6.54 2.712c2.732-.02 4.722-.764 6.084-2.274c1.238-1.372 1.833-3.35 1.77-5.888v-.485c-.07-2.613-.76-4.664-2.05-6.096c-1.282-1.424-3.08-2.16-5.346-2.186c-2.158.026-3.834.698-4.985 2.001c-1.134 1.284-1.72 3.11-1.74 5.433v.09c.02 2.324.606 4.15 1.74 5.435c1.151 1.303 2.827 1.975 4.985 2.001c2.115-.022 3.69-.533 4.81-1.564c1.066-.985 1.636-2.457 1.744-4.502h2.07c-.12 2.822-1.07 4.97-2.823 6.587c-1.874 1.725-4.484 2.585-7.765 2.612Z" />
+                </svg>
+              </a>
 
-          <div class="item" [class.active]="ids == 4">
-            <div class="title" (click)="opn(4)">
-              <ion-row>
-                <!-- <ion-col size="2"><ion-icon name="add-circle-outline" class="icon"></ion-icon></ion-col>-->
-                <ion-col size="2">
-                  <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/More Red.png"
-                    *ngIf="ids==4" />
-                  <img class="menu_img" src="../assets/client images/All Icons/Menu Bar Icons/More.png"
-                    *ngIf="ids!=4" />
-                </ion-col>
-                <ion-col size="10">
-                  <div class="dropp">More</div>
-                </ion-col>
-              </ion-row>
-            </div>
-            <div class="content ">
-              <ion-row (click)="navigateFromMenu('/about')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">About Us</ion-col>
-              </ion-row>
-              <ion-row (click)="navigateFromMenu('/privacypolicyside')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">Privacy Policy</ion-col>
-              </ion-row>
-              <ion-row (click)="navigateFromMenu('/termsandconditionsside')" class="open_content line_text">
-                <ion-col size="2"></ion-col>
-                <ion-col size="10">Terms of use and disclaimer</ion-col>
-              </ion-row>
-              <ion-row class="open_content logout" (click)="Logout()">
-                <ion-col size="2">
-                  <!--<ion-icon name="log-out-outline" class="icon" style="color:#494b4a;"></ion-icon>-->
-                </ion-col>
-                <ion-col size="10"> Logout</ion-col>
-              </ion-row>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="side-menu-bottom">
-        <!-- Social Media Icons Row -->
-        <div class="social-icons-row" (click)="$event.stopPropagation()">
-          <a class="social-icon-btn" (click)="openSocialLink('facebook', $event)" aria-label="Facebook" title="Facebook">
-            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-            </svg>
-          </a>
-
-          <a class="social-icon-btn" (click)="openSocialLink('instagram', $event)" aria-label="Instagram" title="Instagram">
-            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-          </svg>
-        </a>
-
-        <a class="social-icon-btn" (click)="openSocialLink('threads', $event)" aria-label="Threads" title="Threads">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098c1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015c-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 9.145 3.59 11.99v.013c.026 2.852.717 5.49 2.072 7.156c1.43 1.777 3.63 2.69 6.54 2.712c2.732-.02 4.722-.764 6.084-2.274c1.238-1.372 1.833-3.35 1.77-5.888v-.485c-.07-2.613-.76-4.664-2.05-6.096c-1.282-1.424-3.08-2.16-5.346-2.186c-2.158.026-3.834.698-4.985 2.001c-1.134 1.284-1.72 3.11-1.74 5.433v.09c.02 2.324.606 4.15 1.74 5.435c1.151 1.303 2.827 1.975 4.985 2.001c2.115-.022 3.69-.533 4.81-1.564c1.066-.985 1.636-2.457 1.744-4.502h2.07c-.12 2.822-1.07 4.97-2.823 6.587c-1.874 1.725-4.484 2.585-7.765 2.612Z"/>
-          </svg>
-        </a>
-
-        <a class="social-icon-btn" (click)="openSocialLink('twitter', $event)" aria-label="X / Twitter" title="X (Twitter)">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-        </a>
+              <a class="social-icon-btn" (click)="openSocialLink('twitter', $event)" aria-label="X / Twitter"
+                title="X (Twitter)">
+                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
 
         <a class="social-icon-btn" (click)="openSocialLink('linkedin', $event)" aria-label="LinkedIn" title="LinkedIn">
           <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
             <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
           </svg>
         </a>
+
+        <a class="social-icon-btn" (click)="openSocialLink('youtube', $event)" aria-label="YouTube" title="YouTube">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
       </div>
 
-      <div class="psupport">A Project by Let's help foundation'</div>
-      <div class="footer_logo">
-        <img src="assets/Images/bg_logo.png" alt="Let's Help Logo" />
-      </div>
-      <div class="version">Version(i8-c6-a17-V9.2.5)</div>
-    </div>
-  </div>
-</ion-content>
-</ion-menu>
-<ion-router-outlet id="main-content"></ion-router-outlet>
-</ion-split-pane>
+            <div class="psupport">A Project by Let's help foundation'</div>
+            <div class="footer_logo">
+              <img src="assets/Images/bg_logo.png" alt="Let's Help Logo" />
+            </div>
+            <div class="version">Version(i8-c6-a17-V9.2.8)</div>
+          </div>
+        </div>
+      </ion-content>
+    </ion-menu>
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
 </ion-app>

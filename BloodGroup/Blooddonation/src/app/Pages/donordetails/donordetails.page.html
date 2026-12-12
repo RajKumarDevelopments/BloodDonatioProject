@@ -158,7 +158,7 @@
                 <button ion-button fill="none" style="background: #fff !important;" (click)="Combinedchannel(obj)">
                   <ion-ripple-effect></ion-ripple-effect>
 
-                  <img src="../../../assets/Images/mailicon.png" alt="Alternate Text" class="notification" />
+                  <ion-icon [name]="isMailClicked(obj) ? 'mail' : 'mail-outline'" style="color: #d32f2f; font-size: 22px; display: block;"></ion-icon>
 
                 </button>
               </ion-col>
