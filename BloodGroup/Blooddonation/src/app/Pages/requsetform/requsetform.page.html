@@ -22,14 +22,24 @@
       <ion-col size="1"></ion-col>
       <ion-col size="10">
         <ion-icon name="person" class="input-icon"></ion-icon>
-        <ion-input label="First & last name" formControlName="FullName" label-placement="floating" fill="outline" placeholder=" First & last name" class="custom-input"></ion-input>
+        <ion-input label="First & last name" formControlName="FullName" label-placement="floating" fill="outline" placeholder=" First & last name" class="custom-input"
+          [class.input-error]="BloodRequestForm.get('FullName')?.invalid && (BloodRequestForm.get('FullName')?.dirty || BloodRequestForm.get('FullName')?.touched || submitted)"></ion-input>
+        <div class="field-error" *ngIf="BloodRequestForm.get('FullName')?.invalid && (BloodRequestForm.get('FullName')?.dirty || BloodRequestForm.get('FullName')?.touched || submitted)">
+          <span *ngIf="BloodRequestForm.get('FullName')?.errors?.['required']">First & last name is required.</span>
+          <span *ngIf="BloodRequestForm.get('FullName')?.errors?.['minlength']">Must be at least 3 characters.</span>
+        </div>
       </ion-col>
       <ion-col size="1"></ion-col>
 
       <ion-col size="1"></ion-col>
       <ion-col size="10">
         <ion-icon name="calendar" class="input-icon"></ion-icon>
-        <ion-input label="Age" formControlName="Age" type="tel" inputmode="numeric" [maxlength]="3" label-placement="floating" fill="outline" placeholder=" Age" class="custom-input" (ionInput)="allowOnlyDigits($event)"></ion-input>
+        <ion-input label="Age" formControlName="Age" type="tel" inputmode="numeric" [maxlength]="3" label-placement="floating" fill="outline" placeholder=" Age" class="custom-input" (ionInput)="allowOnlyDigits($event)"
+          [class.input-error]="BloodRequestForm.get('Age')?.invalid && (BloodRequestForm.get('Age')?.dirty || BloodRequestForm.get('Age')?.touched || submitted)"></ion-input>
+        <div class="field-error" *ngIf="BloodRequestForm.get('Age')?.invalid && (BloodRequestForm.get('Age')?.dirty || BloodRequestForm.get('Age')?.touched || submitted)">
+          <span *ngIf="BloodRequestForm.get('Age')?.errors?.['required']">Age is required.</span>
+          <span *ngIf="BloodRequestForm.get('Age')?.errors?.['pattern']">Please enter a valid numeric age.</span>
+        </div>
       </ion-col>
       <ion-col size="1"></ion-col>
 
@@ -38,7 +48,11 @@
       <ion-col size="1"></ion-col>
       <ion-col size="10">
         <ion-icon name="medical" class="input-icon"></ion-icon>
-        <ion-input readonly="true" (click)="openPicker('gender')" [value]="selectedGender" label="Gender" label-placement="floating" fill="outline" placeholder="Gender" class="custom-input"></ion-input>
+        <ion-input readonly="true" (click)="openPicker('gender')" [value]="selectedGender" label="Gender" label-placement="floating" fill="outline" placeholder="Gender" class="custom-input"
+          [class.input-error]="submitted && !selectedGender"></ion-input>
+        <div class="field-error" *ngIf="submitted && !selectedGender">
+          <span>Gender is required.</span>
+        </div>
       </ion-col>
       <ion-col size="1"></ion-col>
 
@@ -47,13 +61,21 @@
       <ion-col size="1"></ion-col>
       <ion-col size="10">
         <ion-icon name="medical" class="input-icon"></ion-icon>
-        <ion-input readonly="true" (click)="openPicker('bloodGroup')" [value]="selectedBloodType" label="Blood Group" label-placement="floating" fill="outline" placeholder=" Blood Group" class="custom-input"></ion-input>
+        <ion-input readonly="true" (click)="openPicker('bloodGroup')" [value]="selectedBloodType" label="Blood Group" label-placement="floating" fill="outline" placeholder=" Blood Group" class="custom-input"
+          [class.input-error]="submitted && !selectedBloodType"></ion-input>
+        <div class="field-error" *ngIf="submitted && !selectedBloodType">
+          <span>Blood Group is required.</span>
+        </div>
       </ion-col>
       <ion-col size="1"></ion-col>
       <ion-col size="1"></ion-col>
       <ion-col size="10">
         <ion-icon name="male" class="input-icon"></ion-icon>
-        <ion-input readonly="true" (click)="openPicker('bloodType')" [value]="selectedtype" label="Blood type" label-placement="floating" fill="outline" placeholder=" Blood type" class="custom-input"></ion-input>
+        <ion-input readonly="true" (click)="openPicker('bloodType')" [value]="selectedtype" label="Blood type" label-placement="floating" fill="outline" placeholder=" Blood type" class="custom-input"
+          [class.input-error]="submitted && !selectedtype"></ion-input>
+        <div class="field-error" *ngIf="submitted && !selectedtype">
+          <span>Blood type is required.</span>
+        </div>
       </ion-col>
       <ion-col size="1"></ion-col>
 
@@ -61,22 +83,38 @@
       <ion-col size="1"></ion-col>
       <ion-col size="10">
         <ion-icon name="calculator" class="input-icon"></ion-icon>
-        <ion-input readonly="true" (click)="openPicker('bloodUnit')" [value]="selectedBloodUnit" label="Number of units" label-placement="floating" fill="outline" placeholder=" Number of units" class="custom-input"></ion-input>
+        <ion-input readonly="true" (click)="openPicker('bloodUnit')" [value]="selectedBloodUnit" label="Number of units" label-placement="floating" fill="outline" placeholder=" Number of units" class="custom-input"
+          [class.input-error]="submitted && !selectedBloodUnit"></ion-input>
+        <div class="field-error" *ngIf="submitted && !selectedBloodUnit">
+          <span>Number of units is required.</span>
+        </div>
       </ion-col>
       <ion-col size="1"></ion-col>
 
       <ion-col size="1"></ion-col>
       <ion-col size="10">
         <ion-icon name="chatbubble-ellipses" class="input-icon"></ion-icon>
-        <ion-input readonly="true" (click)="openPicker('reason')" [value]="selectedReason" label="Reason" label-placement="floating" fill="outline" placeholder=" Reason" class="custom-input"></ion-input>
+        <ion-input readonly="true" (click)="openPicker('reason')" [value]="selectedReason" label="Reason" label-placement="floating" fill="outline" placeholder=" Reason" class="custom-input"
+          [class.input-error]="submitted && !selectedReason"></ion-input>
+        <div class="field-error" *ngIf="submitted && !selectedReason">
+          <span>Reason is required.</span>
+        </div>
       </ion-col>
       <ion-col size="1"></ion-col>
 
       <ion-col size="1"></ion-col>
       <ion-col size="10">
         <ion-icon name="calendar" class="input-icon"></ion-icon>
-        <ion-input type="datetime-local" *ngIf="flags !=3 " label="Required Date" formControlName="RequiredDate" label-placement="floating" fill="outline" placeholder=" Required Date" class="custom-input"></ion-input>
-        <ion-input label="Required Date" *ngIf="flags ==3 " [value]="Requireddate" label-placement="floating" fill="outline" placeholder=" Required Date" class="custom-input"></ion-input>
+        <ion-input type="datetime-local" *ngIf="flags !=3 " label="Required Date" formControlName="RequiredDate" label-placement="floating" fill="outline" placeholder=" Required Date" class="custom-input"
+          [class.input-error]="BloodRequestForm.get('RequiredDate')?.invalid && (BloodRequestForm.get('RequiredDate')?.dirty || BloodRequestForm.get('RequiredDate')?.touched || submitted)"></ion-input>
+        <ion-input label="Required Date" *ngIf="flags ==3 " [value]="Requireddate" label-placement="floating" fill="outline" placeholder=" Required Date" class="custom-input"
+          [class.input-error]="submitted && !Requireddate"></ion-input>
+        <div class="field-error" *ngIf="flags != 3 && BloodRequestForm.get('RequiredDate')?.invalid && (BloodRequestForm.get('RequiredDate')?.dirty || BloodRequestForm.get('RequiredDate')?.touched || submitted)">
+          <span>Required Date is required.</span>
+        </div>
+        <div class="field-error" *ngIf="flags == 3 && submitted && !Requireddate">
+          <span>Required Date is required.</span>
+        </div>
       </ion-col>
       <ion-col size="1"></ion-col>
 
@@ -88,14 +126,24 @@
 
       <ion-col size="10">
         <ion-icon name="Contact Name" class="input-icon"></ion-icon>
-        <ion-input label="Contact First Name" formControlName="ContactName" label-placement="floating" fill="outline" placeholder=" Contact Name" class="custom-input"></ion-input>
+        <ion-input label="Contact First Name" formControlName="ContactName" label-placement="floating" fill="outline" placeholder=" Contact Name" class="custom-input"
+          [class.input-error]="BloodRequestForm.get('ContactName')?.invalid && (BloodRequestForm.get('ContactName')?.dirty || BloodRequestForm.get('ContactName')?.touched || submitted)"></ion-input>
+        <div class="field-error" *ngIf="BloodRequestForm.get('ContactName')?.invalid && (BloodRequestForm.get('ContactName')?.dirty || BloodRequestForm.get('ContactName')?.touched || submitted)">
+          <span *ngIf="BloodRequestForm.get('ContactName')?.errors?.['required']">Contact First Name is required.</span>
+          <span *ngIf="BloodRequestForm.get('ContactName')?.errors?.['minlength']">Must be at least 3 characters.</span>
+        </div>
       </ion-col>
       <ion-col size="1"></ion-col>
       <ion-col size="1"></ion-col>
 
       <ion-col size="10">
         <ion-icon name="Contact Number" class="input-icon"></ion-icon>
-        <ion-input label="Contact Number" type="tel" inputmode="numeric" [maxlength]="10" formControlName="ContactNumber" label-placement="floating" fill="outline" placeholder=" Contact Number" class="custom-input" (ionInput)="allowOnlyDigits($event)"></ion-input>
+        <ion-input label="Contact Number" type="tel" inputmode="numeric" [maxlength]="10" formControlName="ContactNumber" label-placement="floating" fill="outline" placeholder=" Contact Number" class="custom-input" (ionInput)="allowOnlyDigits($event)"
+          [class.input-error]="BloodRequestForm.get('ContactNumber')?.invalid && (BloodRequestForm.get('ContactNumber')?.dirty || BloodRequestForm.get('ContactNumber')?.touched || submitted)"></ion-input>
+        <div class="field-error" *ngIf="BloodRequestForm.get('ContactNumber')?.invalid && (BloodRequestForm.get('ContactNumber')?.dirty || BloodRequestForm.get('ContactNumber')?.touched || submitted)">
+          <span *ngIf="BloodRequestForm.get('ContactNumber')?.errors?.['required']">Contact Number is required.</span>
+          <span *ngIf="BloodRequestForm.get('ContactNumber')?.errors?.['minlength']">Contact Number must be 10 digits.</span>
+        </div>
       </ion-col>
         
       <div>
@@ -193,6 +241,12 @@
       </div>
     </div>
   </div>
-<ion-footer >
-  <button expand="full" class="red-button" ripple (click)="AddRequestForm()">Submit</button><br />
+<ion-footer>
+  <button expand="full" class="red-button" ripple [disabled]="isSubmitting" (click)="AddRequestForm()">
+    <span class="btn-content">
+      <ion-spinner *ngIf="isSubmitting" name="crescent" class="btn-spinner"></ion-spinner>
+      <span *ngIf="!isSubmitting">Submit</span>
+      <span *ngIf="isSubmitting">Submitting...</span>
+    </span>
+  </button><br />
 </ion-footer>

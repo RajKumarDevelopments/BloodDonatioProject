@@ -43,8 +43,10 @@ export class RegisterdonationPage implements OnInit {
   donatedate: any;
   Address: any; CurrentAddress: any;
   placeService: any; autocomplete: any; searchQuery: any;
+  isLocationSelected: boolean = false;
   selectedLocation: string = 'address'; // Default location
   marker: any; map: any;
+  @ViewChild('locationSearchbar', { static: false }) locationSearchbar: any;
   @ViewChild('map', { static: true }) mapElement: ElementRef | undefined;
   predictions: any;
   StateID1: any;
@@ -591,7 +593,7 @@ export class RegisterdonationPage implements OnInit {
   }
 
   onSearchInput() {
-    if (this.searchQuery.length > 2) {
+    if (this.searchQuery && this.searchQuery.trim().length > 2) {
       this.autocomplete.getPlacePredictions({
         input: this.searchQuery,
         componentRestrictions: { country: 'IN' } // Restrict results to India
@@ -608,9 +610,63 @@ export class RegisterdonationPage implements OnInit {
     }
   }
 
+  clearLocation() {
+    this.isLocationSelected = false;
+    this.searchQuery = '';
+    this.predictions = [];
+    this.Myhospital = null;
+    this.hospitalname = null;
+    this.HospitalAddress = null;
+    this.Donate = null;
+    this.BloodRequestDate = null;
+    this.donatedate = null;
+    this.donatetime = null;
+
+    this.selectedState = '';
+    this.selectedDistrict = '';
+    this.selectedCity = '';
+    this.selectedarea = '';
+    this.selectedpincode = '';
+
+    this.state = '';
+    this.District = '';
+    this.city = '';
+    this.area = '';
+    this.pincode = '';
+    this.country = '';
+
+    this.latitude = null;
+    this.longitude = null;
+
+    localStorage.removeItem('District');
+    localStorage.removeItem('City');
+    localStorage.removeItem('State');
+
+    if (this.marker) {
+      this.marker.setMap(null);
+      this.marker = null;
+    }
+
+    setTimeout(() => {
+      try {
+        this.locationSearchbar?.setFocus();
+      } catch (e) {}
+    }, 50);
+  }
+
+  editSelectedLocation() {
+    this.isLocationSelected = false;
+    setTimeout(() => {
+      try {
+        this.locationSearchbar?.setFocus();
+      } catch (e) {}
+    }, 50);
+  }
+
 
   selectPrediction(prediction: any) {
     this.searchQuery = prediction.description;  // shows in searchbar input
+    this.isLocationSelected = true;
     this.predictions = [];
 
     // Save full address string for Donation Center display
@@ -787,6 +843,7 @@ export class RegisterdonationPage implements OnInit {
       this.marker = null;
     }
 
+    this.isLocationSelected = false;
     this.searchQuery = '';
     this.predictions = [];
     this.loadMap(); // reset map to default view

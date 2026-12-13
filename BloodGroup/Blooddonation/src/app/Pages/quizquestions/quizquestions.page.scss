@@ -43,9 +43,6 @@ input {
 }
 
 .fixed-button {
-  position: fixed;
-  bottom: 43px;
-  right: 8rem; /* Position to the bottom right */
   background-color: #fff; /* Match button color */
   color: #050505;
   padding: 3px 25px;
@@ -80,23 +77,36 @@ input {
 }
 
 .fixed-button {
-  width: 98px; /* Removed width restriction */
-  margin: 0; /* Removed unnecessary margin */
+  width: 98px;
+  margin: 0;
   border: 1px solid black;
   height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .fixed-button2 {
-  background-color: #f40000; /* Original background color */
+  background-color: #f40000;
   color: white;
-  width: 98px; /* Removed width restriction */
-  margin: 0; /* Removed unnecessary margin */
-  border: 1px solid black;
+  width: 98px;
+  margin: 0;
+  border: 1px solid #f40000;
   height: 36px;
-  position: fixed;
-  bottom: 43px;
-  right: 8rem; /* Position to the bottom right */
   padding: 3px 25px;
   border-radius: 5px;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.next-btn-col {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 18px;
+}
+
+ion-footer {
+  background: #ffffff;
 }

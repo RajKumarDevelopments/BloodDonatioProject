@@ -152,8 +152,9 @@
 ion-footer {
   position: sticky;
   bottom: 0;
+  z-index: 10;
   width: 100%;
-  background: white; /* Or any color you prefer */
+  background: white;
 }
 
 .red-button {
@@ -193,19 +194,97 @@ ion-footer {
 }
 
 ion-content {
-  flex-direction: column;
-  overflow: auto; /* Enable scrolling */
-  padding-bottom: 60px; /* Enable scrolling */
+  --padding-bottom: 76px;
+}
+
+form {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.custom-searchbar {
+  --clear-button-color: #ec1c2c;
+}
+
+.custom-searchbar::part(clear-icon) {
+  font-size: 20px;
+}
+
+.selected-location-bar {
+  display: flex;
+  align-items: center;
+  width: calc(100% - 16px);
+  max-width: calc(100% - 16px);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #f0f0f0;
+  border-radius: 8px;
+  padding: 0 8px 0 12px;
+  height: 36px;
+  margin: 8px;
+}
+
+.selected-pin-icon {
+  color: #737373;
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+
+.selected-location-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #222;
+  cursor: text;
+}
+
+.selected-clear-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 2px;
+  margin-left: 6px;
+  color: #ec1c2c;
+  font-size: 18px;
+  cursor: pointer;
 }
 
 .borders {
   border: 1px solid gray;
-  height: 50px;
+  min-height: 36px;
   width: 230px !important;
   border-radius: 10px;
-  /* background-color: rgba(216, 218, 227, 0.5882352941); */
   border: none;
-  padding: 5px;
+  padding: 6px 5px;
+  display: flex;
+  align-items: center;
+}
+
+.receipt-preview-col {
+  margin-top: 6px;
+  padding: 0;
+  height: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.receipt-preview-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(100px, 16vh, 135px);
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid #ccc;
 }
 .fontsize-12{
     font-size: 12px;
@@ -217,8 +296,4 @@ ion-content {
 .red-button{
   padding: 15px 0!important;
   border-radius: 25px!important;
-}
-
-ion-content {
-  --padding-bottom: 20rem;
 }

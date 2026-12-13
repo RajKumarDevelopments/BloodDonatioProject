@@ -31,6 +31,8 @@ export class RequsetformPage implements OnInit {
   Genders: any;
   BloodGroups: any; BloodUnits: any;
   BloodRequestForm: FormGroup;
+  isSubmitting: boolean = false;
+  submitted: boolean = false;
   selectedBloodType: any; BloodGroupID: any;
   selectedBloodUnit: any; BloodUnitID: any;
   selectedGender: any;
@@ -608,14 +610,28 @@ export class RequsetformPage implements OnInit {
   }
 
   AddRequestForm() {
-    const contactNumber = this.BloodRequestForm.value.ContactNumber;
-    // Check if contact number is exactly 10 digits
-    if (!/^\d{10}$/.test(contactNumber)) {
+    if (this.isSubmitting) {
+      return;
+    }
+
+    this.submitted = true;
+    this.BloodRequestForm.markAllAsTouched();
+
+    const contactNumber = (this.BloodRequestForm.value.ContactNumber || '').toString();
+    const hasValidContact = /^\d{10}$/.test(contactNumber);
+
+    if (!this.BloodRequestForm.valid || !this.selectedtype) {
+      this.general.presentToast("Please enter all fields to raise a blood request..!");
+      return;
+    }
+
+    if (!hasValidContact) {
       this.general.presentToastt("Please enter exactly 10 digits for Contact Number.", "warning");
       return; // Stop execution
     }
 
     if (this.BloodRequestForm.valid) {   
+        this.isSubmitting = true;
         var selectedDateTime = this.BloodRequestForm.value.RequiredDate;
         var selectedDate = selectedDateTime.split('T')[0];
         var selectedTime = selectedDateTime.split('T')[1];
@@ -660,7 +676,7 @@ export class RequsetformPage implements OnInit {
         UploadFile.append("Flag", '2');
         var url = "api/BG/Insert_Update_requestForm";
         this.general.PostData(url, UploadFile).subscribe((data: any) => {
-          
+          this.isSubmitting = false;
           if (data == "SUCCESS") {
            // this.Sendmailfromadmin()
            // this.sendnotification(this.BloodRequestForm.value.Pincode);
@@ -668,9 +684,17 @@ export class RequsetformPage implements OnInit {
             this.selectedBloodType = undefined;
             this.selectedBloodUnit = undefined;
             this.BloodRequestForm.reset();
+            this.submitted = false;
+            this.selectedtype = undefined;
+            this.selectedReason = undefined;
             this.nav.navigateForward(['/home'])
             this.general.presentAlert("SUCCESS", "Blood request raised succesfully. Please wait untill admin approve..!");
+          } else {
+            this.general.presentToast('Something went wrong. Please try again later.');
           }
+        }, (err: any) => {
+          this.isSubmitting = false;
+          this.general.presentToast('Something went wrong. Please try again later.');
         })
     } else {
       this.general.presentToast("Please enter all fields to raise a blood request..!");

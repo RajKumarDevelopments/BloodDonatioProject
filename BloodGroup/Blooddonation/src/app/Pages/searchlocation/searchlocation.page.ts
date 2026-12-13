@@ -58,6 +58,7 @@ export class SearchlocationPage implements OnInit {
   marker: any; searchValue: any;
   selectedCity1: any;
   @ViewChild(IonContent, { static: false }) content!: IonContent;
+  @ViewChild('locationSearchbar', { static: false }) locationSearchbar: any;
   @ViewChild('map', { static: true }) mapElement: ElementRef | undefined; 
   predictions: any;
   StateID1: any;
@@ -71,6 +72,7 @@ export class SearchlocationPage implements OnInit {
   country: any; StateID: any;
   HospitalName: any; flags: any; Requireddate: any;
   placeService: any; autocomplete: any; searchQuery: any;
+  isLocationSelected: boolean = false;
   IonContent: any;
   constructor(public NavCtrl: NavController, private route: ActivatedRoute,
     public general: GeneralService, public http: HttpClient,
@@ -181,8 +183,7 @@ export class SearchlocationPage implements OnInit {
 
 
   onSearchInput() {
-   
-    if (this.searchQuery.length > 2) {
+    if (this.searchQuery && this.searchQuery.trim().length > 2) {
       this.autocomplete.getPlacePredictions({
         input: this.searchQuery,
         componentRestrictions: { country: 'IN' } // Restrict results to India
@@ -199,9 +200,74 @@ export class SearchlocationPage implements OnInit {
     }
   }
 
+  clearLocation() {
+    this.isLocationSelected = false;
+    this.searchQuery = '';
+    this.predictions = [];
+
+    this.BloodRequestForm.controls['HospitalName']?.setValue('');
+    this.BloodRequestForm.controls['Pincode']?.setValue('');
+    this.BloodRequestForm.controls['area']?.setValue('');
+    this.BloodRequestForm.controls['state']?.setValue('');
+    this.BloodRequestForm.controls['city']?.setValue('');
+
+    this.selectedState = '';
+    this.selectedState1 = '';
+    this.selectedDistrict = '';
+    this.selectedDistrict1 = '';
+    this.selectedCity = '';
+    this.selectedCity1 = '';
+    this.selectedarea = '';
+    this.selectedpincode = '';
+
+    this.state = '';
+    this.Distict = '';
+    this.city = '';
+    this.area = '';
+    this.pincode = '';
+    this.country = '';
+
+    this.StateID = null;
+    this.StateID1 = null;
+    this.selectedstateid = null;
+    this.DistrictID = null;
+    this.DistrictID1 = null;
+    this.DistrictsID1 = null;
+    this.distictids = null;
+    this.distictids1 = null;
+    this.selecteddistid = null;
+    this.CityID1 = null;
+    this.CityIDs1 = null;
+    this.selectedCitiesid = null;
+
+    this.latitude = null;
+    this.longitude = null;
+
+    if (this.marker) {
+      this.marker.setMap(null);
+      this.marker = null;
+    }
+
+    setTimeout(() => {
+      try {
+        this.locationSearchbar?.setFocus();
+      } catch (e) {}
+    }, 50);
+  }
+
+  editSelectedLocation() {
+    this.isLocationSelected = false;
+    setTimeout(() => {
+      try {
+        this.locationSearchbar?.setFocus();
+      } catch (e) {}
+    }, 50);
+  }
+
   selectPrediction(prediction: any) {
     
     this.searchQuery = prediction.description;
+    this.isLocationSelected = true;
     const descriptionParts = prediction.description.split(',');
     const hospitalName = descriptionParts[0].trim(); this.predictions = [];
     this.BloodRequestForm.controls['HospitalName'].setValue(hospitalName);

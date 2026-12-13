@@ -11,21 +11,33 @@
     </ion-row>
     </ion-toolbar>
  </ion-header>
-<ion-content fullscreen #content>
+<ion-content #content>
   <ion-grid>
-    <ion-row style="padding: 3%;">
+    <ion-row style="padding: 2% 3%;">
 
       <form [formGroup]="BloodRequestForm">
         <ion-col size="12">
           <ion-icon name="HospitalAddress" class="input-icon"></ion-icon>
 
-          <ion-searchbar class="search animated fadeInDown custom-searchbar"
+          <ion-searchbar *ngIf="!isLocationSelected"
+                         #locationSearchbar
+                         class="search animated fadeInDown custom-searchbar"
                          [ngModelOptions]="{ standalone: true }"
                          [(ngModel)]="searchQuery"
                          (ionInput)="onSearchInput()"
+                         (ionClear)="clearLocation()"
+                         show-clear-button="always"
                          search-icon="pin"
                          debounce="500"
                          placeholder="Search for a location"></ion-searchbar>
+
+          <div class="selected-location-bar" *ngIf="isLocationSelected">
+            <ion-icon name="pin" class="selected-pin-icon"></ion-icon>
+            <span class="selected-location-text" (click)="editSelectedLocation()">{{ searchQuery }}</span>
+            <button type="button" class="selected-clear-btn" (click)="clearLocation()" aria-label="Clear location">
+              <ion-icon name="close-circle"></ion-icon>
+            </button>
+          </div>
 
           <ion-list *ngIf="predictions.length">
             <ion-item *ngFor="let prediction of predictions" class="f-12" (click)="selectPrediction(prediction)">
@@ -168,7 +180,7 @@
                        placeholder="Enter pincode"
                        class="custom-input" readonly></ion-input>
           </ion-col>
-          <ion-row>
+          <ion-row style="width: 100%;">
 
             <!-- Upload Button -->
             <ion-col size="10" class="borders" (click)="selectImage()">
@@ -186,10 +198,10 @@
             <ion-col size="12"
                      *ngIf="selectedImage"
                      (click)="Photozoom(HomeUrl + selectedImage)"
-                     style="margin-top: 10px;">
+                     class="receipt-preview-col">
               <img [src]="HomeUrl + selectedImage"
                    alt="Receipt Image"
-                   style="width: 100%; height: auto; border-radius: 8px; border:1px solid #ccc;" />
+                   class="receipt-preview-img" />
             </ion-col>
 
           </ion-row>

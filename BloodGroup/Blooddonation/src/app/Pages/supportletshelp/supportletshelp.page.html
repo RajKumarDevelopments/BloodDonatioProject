@@ -26,15 +26,26 @@
   </ion-row>
   <ion-row>
     <ion-col size="12" class="cls">
-      <ion-searchbar class="search animated fadeInDown"
+      <ion-searchbar *ngIf="!isLocationSelected"
+                     #locationSearchbar
+                     class="search animated fadeInDown custom-searchbar"
                      [ngModelOptions]="{standalone: true}"
                      [(ngModel)]="searchQuery"
                      (ionInput)="onSearchInput()"
+                     (ionClear)="clearLocation()"
+                     show-clear-button="always"
                      style="padding: 2% 0%;"
                      search-icon="pin"
                      debounce="300"
                      placeholder="Search for a location">
       </ion-searchbar>
+      <div class="selected-location-bar" *ngIf="isLocationSelected">
+        <ion-icon name="pin" class="selected-pin-icon"></ion-icon>
+        <span class="selected-location-text" (click)="editSelectedLocation()">{{ searchQuery }}</span>
+        <button type="button" class="selected-clear-btn" (click)="clearLocation()" aria-label="Clear location">
+          <ion-icon name="close-circle"></ion-icon>
+        </button>
+      </div>
       <ion-list *ngIf="predictions?.length">
         <ion-item *ngFor="let prediction of predictions" class="f-12" (click)="selectPrediction(prediction)">
           {{ prediction.description }}

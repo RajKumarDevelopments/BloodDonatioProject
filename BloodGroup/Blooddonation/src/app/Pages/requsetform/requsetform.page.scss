@@ -206,6 +206,37 @@ ion-content {
 .red-button{
   padding: 15px 0!important;
   border-radius: 25px!important;
+
+  &[disabled] {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .btn-content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-spinner {
+    width: 18px;
+    height: 18px;
+    color: white;
+  }
+}
+
+ion-input.input-error {
+  --border-color: #ec1c2c;
+  --highlight-color-focused: #ec1c2c;
+  --highlight-color-valid: #ec1c2c;
+}
+
+.field-error {
+  color: #ec1c2c;
+  font-size: 12px;
+  margin: 4px 0 8px 4px;
+  font-weight: 500;
 }
 
 // Custom Drawer System

@@ -1,3 +1,4 @@
+
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NavController, LoadingController, ActionSheetController, ModalController, AlertController } from '@ionic/angular';
@@ -52,7 +53,7 @@ export class ContactPage implements OnInit {
       { value: 'App Issues', label: 'App Issues' },
       { value: 'Feedback', label: 'Feedback' },
       { value: 'Complain', label: 'Complain' },
-      {valuw: 'Search Donors', label: 'Search Donors'},
+      { value: 'Unfreeze Search Donor', label: 'Unfreeze Search Donor' },
       { value: 'Other', label: 'Other' }
     ];
 
@@ -221,7 +222,7 @@ Contactinsert() {
   this.general.PostData(url, formData).subscribe({
     next: (data) => {
       loading.dismiss();
-      if (formValues.selectedReason === ' Search Donors ') {
+      if (formValues.selectedReason === 'Unfreeze Search Donor') {
         formData.append("Flag", "3");
         formData.append("UserID", this.UserDetails && this.UserDetails[0] ? this.UserDetails[0].RegId : "");
         formData.append("DonorSearchLimitID", "");

@@ -21,7 +21,7 @@
   <ion-card class="card mt-3">
     <div>We developed for you</div>
     <div><strong>The Donor Guide as a Quiz</strong></div>
-    <p routerLink="/quiz">TAKE ME TO THE QUIZ</p>
+    <p [routerLink]="['/quiz']" [queryParams]="{ from: 'donorguide' }">TAKE ME TO THE QUIZ</p>
   </ion-card>
 
   <div>

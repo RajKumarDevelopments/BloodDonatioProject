@@ -1,3 +1,17 @@
+<ion-header [translucent]="true" *ngIf="DonorFlag == 1">
+  <ion-toolbar>
+    <ion-row class="ion-align-items-center">
+      <ion-col size="2" routerLink="/leaders" style="cursor: pointer;">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </ion-col>
+      <ion-col size="8">
+        <ion-title>Add Donors</ion-title>
+      </ion-col>
+      <ion-col size="2"></ion-col>
+    </ion-row>
+  </ion-toolbar>
+</ion-header>
+
 <ion-content>
   <ion-row class="rows row-spacing" *ngIf="DonorFlag == 1">
     <br />
@@ -137,7 +151,8 @@
         <img src="../../../assets/Images/bg_logo.png" />
       </div>
       <div class="items_center">
-        <h4 style="color:gray" *ngIf="OTPFlag != 1 && OTPVerified != 1">Add Donor</h4>
+        <!--<h4 style="color:gray" *ngIf="OTPFlag != 1 && OTPVerified != 1">Add Donor</h4>-->
+        <h4 style="color:gray" *ngIf="OTPFlag != 1 && OTPVerified != 1"></h4>
       </div><br />
       <!-- Step 1: Enter Mobile Number (Before OTP sent) -->
       <div *ngIf="OTPFlag != 1 && OTPVerified != 1">

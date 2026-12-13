@@ -39,16 +39,6 @@
 
           <!-- Show Not Applicable button where necessary -->
           <ion-col size="5"></ion-col>
-          
-
-
-          <ion-col size="12" class="iiii ion-text-left" (click)="nextQuestion()" *ngIf="!ans||!not">
-    <button class=" fixed-button custom-button" > <ion-icon name="arrow-forward-outline" style="margin-top: 2px;"></ion-icon> </button>
-  </ion-col>
-  <ion-col size="12" class="iiii ion-text-left" (click)="nextQuestion2()" *ngIf="ans||not">
-    <button class=" fixed-button2 custom-button1" > <ion-icon name="arrow-forward-outline" style="margin-top: 2px;"></ion-icon> </button>
-  </ion-col>
- 
           <ion-col size="2"></ion-col>
         </ion-row>
         
@@ -65,10 +55,16 @@
 
 <ion-footer>
   <ion-row *ngIf="!resultMessage">
-    
-  
-
-   
+    <ion-col size="12" class="next-btn-col" (click)="nextQuestion()" *ngIf="!ans && !not">
+      <button class="fixed-button custom-button">
+        <ion-icon name="arrow-forward-outline" style="margin-top: 2px;"></ion-icon>
+      </button>
+    </ion-col>
+    <ion-col size="12" class="next-btn-col" (click)="nextQuestion2()" *ngIf="ans || not">
+      <button class="fixed-button2 custom-button1">
+        <ion-icon name="arrow-forward-outline" style="margin-top: 2px;"></ion-icon>
+      </button>
+    </ion-col>
   </ion-row>
 </ion-footer>
 

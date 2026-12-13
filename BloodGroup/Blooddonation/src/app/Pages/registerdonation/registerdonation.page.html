@@ -51,12 +51,24 @@
 
     <!-- Search Bar -->
     <div class="search-wrap" *ngIf="!hideSearchBar">
-      <ion-searchbar [(ngModel)]="searchQuery"
+      <ion-searchbar *ngIf="!isLocationSelected"
+                     #locationSearchbar
+                     [(ngModel)]="searchQuery"
                      (ionInput)="onSearchInput()"
+                     (ionClear)="clearLocation()"
+                     show-clear-button="always"
                      debounce="500"
                      placeholder="Search for a location"
                      class="custom-searchbar">
       </ion-searchbar>
+
+      <div class="selected-location-bar" *ngIf="isLocationSelected">
+        <ion-icon name="search" class="selected-pin-icon"></ion-icon>
+        <span class="selected-location-text" (click)="editSelectedLocation()">{{ searchQuery }}</span>
+        <button type="button" class="selected-clear-btn" (click)="clearLocation()" aria-label="Clear location">
+          <ion-icon name="close-circle"></ion-icon>
+        </button>
+      </div>
 
       <ion-list class="predictions-list" *ngIf="predictions?.length">
         <ion-item button *ngFor="let prediction of predictions"

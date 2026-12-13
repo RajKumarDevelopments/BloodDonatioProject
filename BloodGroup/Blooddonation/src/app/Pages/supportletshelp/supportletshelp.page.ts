@@ -31,9 +31,11 @@ export class SupportletshelpPage implements OnInit {
   selectedarea: any;
   venues: any;
   searchQuery: any;
+  isLocationSelected: boolean = false;
   Distict: any;
   rd1: boolean = false;
   selectedLocation: string = 'address';
+  @ViewChild('locationSearchbar', { static: false }) locationSearchbar: any;
   @ViewChild('map', { static: true }) mapElement: ElementRef | undefined;
   predictions: any;
   marker: any;
@@ -157,11 +159,70 @@ export class SupportletshelpPage implements OnInit {
 
   // Optimized search input handler
   onSearchInput() {
-    if (this.searchQuery && this.searchQuery.length > 2) {
+    if (this.searchQuery && this.searchQuery.trim().length > 2) {
       this.searchSubject.next(this.searchQuery);
     } else {
       this.predictions = [];
     }
+  }
+
+  clearLocation() {
+    this.isLocationSelected = false;
+    this.searchQuery = '';
+    this.predictions = [];
+    this.venues = undefined;
+
+    this.selectedState = '';
+    this.selectedDistrict = '';
+    this.selectedCity = '';
+    this.selectedarea = '';
+    this.selectedpincode = '';
+
+    this.state = '';
+    this.Distict = '';
+    this.city = '';
+    this.area = '';
+    this.pincode = '';
+    this.country = '';
+
+    this.StateID = null;
+    this.DistrictID = null;
+    this.CityID = null;
+    this.latitude = null;
+    this.longitude = null;
+
+    this.RequestForm?.patchValue({
+      Address: '',
+      Area: '',
+      StateId: '',
+      DistrictId: '',
+      CityId: '',
+      Pincode: '',
+    });
+
+    localStorage.removeItem('Distict');
+    localStorage.removeItem('City');
+    localStorage.removeItem('State');
+
+    if (this.marker) {
+      this.marker.setMap(null);
+      this.marker = null;
+    }
+
+    setTimeout(() => {
+      try {
+        this.locationSearchbar?.setFocus();
+      } catch (e) {}
+    }, 50);
+  }
+
+  editSelectedLocation() {
+    this.isLocationSelected = false;
+    setTimeout(() => {
+      try {
+        this.locationSearchbar?.setFocus();
+      } catch (e) {}
+    }, 50);
   }
 
   // Separated search logic for better performance
@@ -182,6 +243,7 @@ export class SupportletshelpPage implements OnInit {
 
   selectPrediction(prediction: any) {
     this.searchQuery = prediction.description;
+    this.isLocationSelected = true;
     this.predictions = [];
     const descriptionParts = prediction.description.split(',');
     const hospitalName = descriptionParts[0].trim();
